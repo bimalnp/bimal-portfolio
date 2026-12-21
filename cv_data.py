@@ -216,39 +216,168 @@ LANGUAGES = [
 ]
 
 # ---------------------------------------------------------------------------
-# Social responsibility profile.
-# Add entries to SOCIAL_ROLES (copy the template); the page updates automatically.
-# category: "Community", "Volunteering", "Mentoring & Education", "Knowledge Sharing", "Leadership"
+# Social responsibility profile (from LinkedIn Volunteering).
+# To add an entry, copy one dict in SOCIAL_ROLES; the page updates automatically.
 # ---------------------------------------------------------------------------
 SOCIAL_INTRO = (
-    "Engineering is how I earn a living; giving back is how I try to make it count. Having moved "
-    "from Nepal to Korea in 2009 to study, I know how much a community, a mentor, or freely shared "
-    "knowledge can change someone's path. These are the ways I try to pay that forward."
+    "Alongside engineering, I have spent more than two decades in community service: from a student "
+    "volunteer with the Nepal Red Cross Society, to leading Nepali student and diaspora organizations "
+    "in Korea, to coordinating the Non-Resident Nepali Association across the Asia Pacific region. "
+    "My focus has been simple: bring the Nepali community together, support people when crises hit, "
+    "and build bridges between Nepal and Korea."
 )
+
+SOCIAL_IMPACT = [
+    ("20+", "years of community service"),
+    ("~$50,000", "raised for 2015 Nepal earthquake relief"),
+    ("5", "earthquake-hit schools, reconstruction started"),
+    ("16", "SONSIK scholarships for students in Nepal"),
+]
 
 SOCIAL_ROLES = [
     {
+        "title": "Deputy Regional Coordinator, Asia Pacific Region",
+        "org": "Non-Resident Nepali Association (NRNA)",
+        "period": "Oct 2023 – Mar 2026", "start": 2023.75, "end": 2026.17,
+        "category": "Social Services",
+        "description": "A regional leadership role representing and supporting the Nepali diaspora across "
+                       "the Asia Pacific.",
+        "bullets": [
+            "Led and coordinated NRNA activity across the region, supporting and guiding members.",
+            "Advocated for the interests and well-being of the Nepali diaspora.",
+            "Organized cultural events and awareness campaigns to strengthen community engagement.",
+            "Managed community projects, built networks, kept records, and responded to crises when needed.",
+            "Promoted unity among Nepali expatriates and ran capacity-building initiatives.",
+        ],
+    },
+    {
+        "title": "Member, International Coordination Council (ICC)",
+        "org": "Non-Resident Nepali Association (NRNA)",
+        "period": "Jul 2021 – Oct 2023", "start": 2021.5, "end": 2023.75,
+        "category": "Social Services",
+        "description": "Served on the ICC, NRNA's highest global representative executive body, which gives "
+                       "overall guidance and direction to the executive committee. Members are nominated by "
+                       "each National Coordination Council under the NRNA Charter.",
+        "bullets": [],
+    },
+    {
+        "title": "Secretary General",
+        "org": "Non-Resident Nepali Association Korea (NRNA Korea)",
+        "period": "Sep 2019 – Jul 2021", "start": 2019.67, "end": 2021.5,
+        "category": "Social Services",
+        "description": "",
+        "bullets": [
+            "Helped NRNA Korea serve as a common forum for the 46,000+ Nepalis living in Korea, promoting "
+            "cooperation across the community.",
+            "Strengthened relationships with other institutions to promote cultural and mutual understanding "
+            "between Nepal and Korea.",
+            "Scheduled meetings and handled correspondence inside and outside the organization.",
+            "Organized and represented the organization at functions, coordinating events, guest speakers and logistics.",
+        ],
+    },
+    {
+        "title": "President",
+        "org": "Society of Nepalese Students in Korea (SONSIK)",
+        "period": "Aug 2014 – Aug 2015", "start": 2014.58, "end": 2015.67,
+        "category": "Social Services",
+        "description": "",
+        "bullets": [
+            "Legally registered SONSIK under Korean local administration law a decade after its founding, with "
+            "acknowledgment from the Embassy of Nepal, making it the first registered international student "
+            "organization in Korea.",
+            "Launched the SONSIK Scholarship for 16 students from poor and underprivileged backgrounds in Nepal.",
+            "Raised about $50,000 for victims of the 2015 Nepal earthquake.",
+            "Started reconstruction of five earthquake-damaged schools in Gorkha, Kavre, Sindhupalchowk, Dolakha "
+            "and Nuwakot, with a net grant of NPR 5,000,000.",
+            "Organized a Knowledge Sharing Workshop on Linking the Nepalese Diaspora for the Development of Nepal.",
+            "Opened SONSIK's official bank account and introduced an e-voting system.",
+            "Launched the first SONSIK Night, Educational Poster Presentation, Senior Gathering, official program "
+            "in Nepal, and online programs for wider participation.",
+        ],
+    },
+    {
+        "title": "Spokesperson",
+        "org": "Non-Resident Nepali Association Korea (NRNA Korea)",
+        "period": "Nov 2013 – Sep 2015", "start": 2013.83, "end": 2015.67,
+        "category": "Social Services",
+        "description": "",
+        "bullets": [
+            "Helped NRNA Korea act as a common forum for the 20,000+ Nepalis then living in Korea.",
+            "Built relationships with other institutions to promote cultural and mutual understanding "
+            "between Nepal and Korea.",
+            "Scheduled meetings and correspondence, and organized and represented NRNA Korea at functions.",
+        ],
+    },
+    {
+        "title": "Seoul Quality of Life Monitor",
+        "org": "Seoul Metropolitan Government",
+        "period": "Mar 2013 – Dec 2014", "start": 2013.17, "end": 2015.0,
+        "category": "Civil Rights & Social Action",
+        "description": "Monitored, reported on, and made policy suggestions about daily life for foreign "
+                       "residents in Seoul, including legal and government policy, to raise their standard of living.",
+        "bullets": [],
+    },
+    {
+        "title": "Secretary",
+        "org": "Society of Nepalese Students in Korea (SONSIK)",
+        "period": "Aug 2012 – Aug 2013", "start": 2012.58, "end": 2013.67,
+        "category": "Social Services",
+        "description": "",
+        "bullets": [
+            "Positioned SONSIK as the umbrella body for regional and local Nepalese student associations at "
+            "Korean institutions, strengthening cooperation among students.",
+            "As spokesperson of the executive committee, kept close links with non-political institutions to "
+            "promote cultural and academic exchange between Nepal and Korea.",
+            "Connected SONSIK with Nepalese academics, researchers and professional groups.",
+            "Helped Nepalis interested in studying in Korea find information on study opportunities.",
+        ],
+    },
+    {
+        "title": "President",
+        "org": "Hanseo University International Student Association (HISA)",
+        "period": "Oct 2011 – Nov 2012", "start": 2011.75, "end": 2012.92,
+        "category": "Social Services",
+        "description": "",
+        "bullets": [
+            "Created a welcoming environment for international students to meet, share their cultures, and "
+            "take part in all areas of university life.",
+            "Ran events and programs promoting diversity and cultural tolerance, and improving the experience "
+            "of international students and scholars at Hanseo University.",
+        ],
+    },
+    {
+        "title": "Student Volunteer",
+        "org": "Nepal Red Cross Society",
+        "period": "Jan 2003 – Nov 2008", "start": 2003.0, "end": 2008.92,
+        "category": "Disaster & Humanitarian Relief",
+        "description": "",
+        "bullets": [
+            "Helped Red Cross Youth (RCY) clubs and circles plan and deliver humanitarian services.",
+            "Wrote news releases, organized events, and designed print and audio-visual promotional materials.",
+            "Liaised with local and national media, the Nepal Red Cross Society, government and other partners.",
+            "Evaluated the impact of RCY activities and helped NRCS Kaski improve and implement its programs.",
+        ],
+    },
+    {
         "title": "Open Technical Handbook: Single-Phase Liquid Cooling for Data Centers",
+        "short": "Open Liquid Cooling Handbook",
         "org": "Open source · GitHub",
-        "period": "2026",
+        "period": "2026", "start": 2026.0, "end": 2026.9,
         "category": "Knowledge Sharing",
-        "description": "Wrote and published a free technical handbook on single-phase liquid cooling for "
-                       "data centers, so engineers and students can learn the fundamentals without paywalls.",
+        "description": "Published a free technical handbook on single-phase liquid cooling for data centers, "
+                       "so engineers and students can learn the fundamentals at no cost.",
+        "bullets": [],
         "link": "https://github.com/bimalnp/single-phase-cooling-handbook",
     },
-    # ---- Template: copy, fill in, and remove the leading '#' ----
-    # {
-    #     "title": "Volunteer / role title",
-    #     "org": "Organization name",
-    #     "period": "2020 – Present",
-    #     "category": "Community",
-    #     "description": "What you did and who it helped.",
-    #     "link": "",
-    # },
 ]
 
-# Causes shown as tags on the page.
-CAUSES = []
+ORGS = [
+    "Non-Resident Nepali Association (NRNA)",
+    "Society of Nepalese Students in Korea (SONSIK)",
+    "Seoul Metropolitan Government",
+    "Hanseo University International Student Association",
+    "Nepal Red Cross Society",
+]
 
 SOCIAL_LINKS = [
     ("LinkedIn", "💼", "https://www.linkedin.com/in/npbimal"),

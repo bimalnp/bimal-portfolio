@@ -31,7 +31,7 @@ with right:
     st.markdown(
         """<div class="choice soc"><div class="big">🤝</div>
         <h3>Social responsibility</h3>
-        <p>Community work, volunteering, mentoring and open knowledge sharing: how I give back beyond my day job.</p>
+        <p>20+ years of community service: NRNA leadership across Asia Pacific, Nepali student organizations in Korea, earthquake relief, and the Nepal Red Cross.</p>
         </div>""",
         unsafe_allow_html=True,
     )
