@@ -1,6 +1,8 @@
 """All CV content lives here. Edit this file to update the site."""
 
 PROFILE = {
+    "title": "Commissioning Engineer / Project Manager · NV5",
+    "short_headline": "Thermal & liquid-cooling engineer for AI data centers",
     "name": "Bimal Subedi",
     "headline": "Commissioning & Thermal Engineering · AI & Data Center Liquid Cooling · Project Management",
     "location": "Seoul, South Korea",
@@ -23,6 +25,17 @@ SUMMARY = [
     "Bridges R&D, commissioning, and customer application: translates technical requirements into "
     "practical solutions and coordinates with owners, contractors, suppliers, manufacturing, "
     "engineering, and sales teams.",
+]
+
+STRENGTHS = [
+    ("Data-center liquid cooling, end to end",
+     "From cold-plate and CDU design (LOT Materials) to on-site commissioning and functional testing (NV5)."),
+    ("R&D depth with a Ph.D. in heat transfer",
+     "Numerical thermal-fluid models validated by experiments; 3 SCI/SCIE papers and a vapor-chamber patent."),
+    ("Customer-facing application engineering",
+     "Technical proposals, equipment selection and site assessments for international customers (Korea, Malaysia, India)."),
+    ("Works across languages and teams",
+     "Professional English and Korean, native Nepali, professional Hindi; coordinates owners, contractors, suppliers and sales."),
 ]
 
 HIGHLIGHTS = [
@@ -182,6 +195,7 @@ PUBLICATIONS = [
                  "with multiple heat sources and sinks",
         "venue": "International Journal of Heat and Mass Transfer, 131, 537–545",
         "index": "SCI",
+        "doi": "10.1016/j.ijheatmasstransfer.2018.11.086",
     },
     {
         "year": 2018,
@@ -190,6 +204,7 @@ PUBLICATIONS = [
                  "Experimental features, mechanisms, and thermal performance criteria",
         "venue": "Journal of Mechanical Science and Technology, 32(8), 3491–3505",
         "index": "SCIE",
+        "doi": "10.1007/s12206-018-0701-z",
     },
     {
         "year": 2017,
@@ -197,6 +212,7 @@ PUBLICATIONS = [
         "title": "Reliability study on skewness of doublet impinging injectors",
         "venue": "Journal of Mechanical Science and Technology, 31(5), 2295–2306",
         "index": "SCIE",
+        "doi": "10.1007/s12206-017-0426-4",
     },
 ]
 
@@ -205,6 +221,7 @@ PATENTS = [
         "authors": "Kong, Y. C., Subedi, B., et al.",
         "title": "Vapor chamber and working fluid used therefor",
         "number": "KR102620257",
+        "link": "https://patents.google.com/?q=KR102620257",
     },
 ]
 

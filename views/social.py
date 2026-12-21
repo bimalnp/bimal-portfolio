@@ -4,30 +4,24 @@ import pandas as pd
 import streamlit as st
 
 import cv_data as cv
-from common import chips
+from common import chips, footer, stat_row
 
 p = cv.PROFILE
 ICONS = {"Social Services": "🤝", "Civil Rights & Social Action": "⚖️",
          "Disaster & Humanitarian Relief": "⛑️", "Knowledge Sharing": "📖"}
 
 st.markdown(
-    f"""
-    <div class="social-hero">
-      <h1>Social Responsibility</h1>
-      <div class="muted" style="font-size:1.05rem;">{p['name']} · community leadership, humanitarian relief and the Nepali diaspora in Korea</div>
-    </div>
-    """,
+    f"""<div class="eyebrow" style="color:#C2410C;">Social responsibility</div>
+    <div class="soc-name">Giving back to the community</div>
+    <div class="hero-meta">{p['name']} · community leadership, humanitarian relief and the Nepali diaspora in Korea</div>""",
     unsafe_allow_html=True,
 )
 st.write("")
 st.write(cv.SOCIAL_INTRO)
 
-cols = st.columns(len(cv.SOCIAL_IMPACT))
-for col, (num, lbl) in zip(cols, cv.SOCIAL_IMPACT):
-    col.markdown(f'<div class="greet"><div class="word">{num}</div><div class="lbl">{lbl}</div></div>',
-                 unsafe_allow_html=True)
+stat_row(cv.SOCIAL_IMPACT, warm=True)
 st.write("")
-st.markdown(chips(cv.ORGS), unsafe_allow_html=True)
+st.markdown(chips(cv.ORGS, "warm"), unsafe_allow_html=True)
 
 # ---- Timeline ----
 st.subheader("Service timeline")
@@ -42,7 +36,7 @@ chart = (
                 axis=alt.Axis(format="d", tickMinStep=1)),
         x2="End:Q",
         y=alt.Y("Role:N", sort=order, title=None, axis=alt.Axis(labelLimit=360)),
-        color=alt.Color("Category:N", scale=alt.Scale(range=["#E8590C", "#F59F00", "#1F3A93", "#2B8A3E"]),
+        color=alt.Color("Category:N", scale=alt.Scale(range=["#C2410C", "#F59E0B", "#1F6FEB", "#9A3412"]),
                         legend=alt.Legend(orient="top", title=None, labelLimit=260)),
         tooltip=["Role", "Period", "Category"],
     ).properties(height=330)
@@ -52,7 +46,7 @@ st.altair_chart(chart, width="stretch")
 # ---- Roles ----
 st.subheader("Roles")
 cats = sorted({r["category"] for r in cv.SOCIAL_ROLES})
-pick = st.segmented_control("Filter by area", ["All"] + cats, default="All")
+pick = st.segmented_control("Filter by area", ["All"] + cats, default="All", label_visibility="collapsed")
 for r in cv.SOCIAL_ROLES:
     if pick not in (None, "All") and r["category"] != pick:
         continue
@@ -62,11 +56,11 @@ for r in cv.SOCIAL_ROLES:
     link = f'<div style="margin-top:0.3rem;"><a href="{r["link"]}" target="_blank">View →</a></div>' if r.get("link") else ""
     st.markdown(
         f"""
-        <div class="card" style="border-left:4px solid #F59F00;">
-          <span class="period">{r['period']}</span>
-          <h4>{ICONS.get(r['category'], '⭐')} {r['title']}</h4>
-          <div class="role" style="color:#E8590C;">{r['org']}</div>
-          <div style="margin:0.4rem 0;">{chips([r['category']])}</div>
+        <div class="card step-card">
+          <span class="date">{r['period']}</span>
+          <h4>{r['title']}</h4>
+          <div class="sub" style="color:#C2410C;">{r['org']}</div>
+          <div style="margin:0.4rem 0;">{chips([r['category']], 'warm')}</div>
           {desc}{bullets}{link}
         </div>
         """,
@@ -74,12 +68,8 @@ for r in cv.SOCIAL_ROLES:
     )
 
 st.write("")
-st.subheader("Connect")
-cols = st.columns(len(cv.SOCIAL_LINKS))
-for col, (label, emoji, url) in zip(cols, cv.SOCIAL_LINKS):
-    col.link_button(f"{emoji}  {label}", url, width="stretch")
-
-st.write("")
-st.page_link("views/professional.py", label="See my professional profile →", icon="💼")
-st.divider()
-st.caption(f"© 2026 {p['name']} · Built with Streamlit")
+a, b, _ = st.columns([1, 1, 2])
+a.link_button("Connect on LinkedIn", p["linkedin"], icon=":material/work:", width="stretch")
+if b.button("Professional profile", icon=":material/arrow_forward:", width="stretch"):
+    st.switch_page("views/professional.py")
+footer()

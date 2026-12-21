@@ -4,161 +4,195 @@ import pandas as pd
 import streamlit as st
 
 import cv_data as cv
-from common import chips, download_button
+from common import chips, download_button, footer, highlight, stat_row
 
 p = cv.PROFILE
+current = cv.EXPERIENCE[0]
 
 # ---------------- Hero ----------------
-st.markdown(
-    f"""
-    <div class="hero">
-      <h1>{p['name']}</h1>
-      <div class="sub">{p['headline']}</div>
-      <div class="meta">{p['location']} · {p['residency']}</div>
-    </div>
-    """,
-    unsafe_allow_html=True,
-)
-st.write("")
-
-cols = st.columns(len(cv.HIGHLIGHTS))
-for col, (num, lbl) in zip(cols, cv.HIGHLIGHTS):
-    col.markdown(f'<div class="stat"><div class="num">{num}</div><div class="lbl">{lbl}</div></div>',
-                 unsafe_allow_html=True)
-st.write("")
-
-tab_about, tab_exp, tab_skills, tab_edu, tab_pubs, tab_contact = st.tabs(
-    ["👋 About", "💼 Experience", "🛠️ Expertise", "🎓 Education", "📚 Publications & Patents", "✉️ Contact"]
-)
-
-# ---------------- About ----------------
-with tab_about:
-    left, right = st.columns([3, 2], gap="large")
-    with left:
-        st.subheader("Professional profile")
-        for para in cv.SUMMARY:
-            st.write(para)
-    with right:
-        st.subheader("Focus areas")
-        st.markdown(chips(["AI / HPC Cooling", "Direct-to-Chip", "Cold Plates", "CDU / PHE",
-                           "Data Center Commissioning", "Vapor Chambers", "Heat Pipes",
-                           "HVAC", "Project Management"], dark=True), unsafe_allow_html=True)
-        st.write("")
-        st.subheader("Career at a glance")
-        for job in cv.EXPERIENCE:
-            st.markdown(f"**{job['company']}** · {job['role']}  \n<span class='muted'>{job['period']}</span>",
-                        unsafe_allow_html=True)
-
-# ---------------- Experience ----------------
-with tab_exp:
-    rows = []
-    now = 2027.0
-    for job in cv.EXPERIENCE:
-        rows.append({"Name": job["company"], "Type": "Work", "Start": job["start"],
-                     "End": job["end"] or now, "Label": job["role"]})
-    for ed in cv.EDUCATION:
-        rows.append({"Name": ed["school"] + " — " + ed["degree"].split(",")[0], "Type": "Education",
-                     "Start": ed["start"], "End": ed["end"], "Label": ed["degree"]})
-    df = pd.DataFrame(rows)
-    order = list(df.sort_values("Start", ascending=False)["Name"])
-    chart = (
-        alt.Chart(df)
-        .mark_bar(cornerRadius=4, height=18)
-        .encode(
-            x=alt.X("Start:Q", title=None, scale=alt.Scale(domain=[2009, now]),
-                    axis=alt.Axis(format="d", tickMinStep=1)),
-            x2="End:Q",
-            y=alt.Y("Name:N", sort=order, title=None, axis=alt.Axis(labelLimit=320)),
-            color=alt.Color("Type:N", scale=alt.Scale(domain=["Work", "Education"],
-                                                      range=["#1F3A93", "#8FA6E0"]),
-                            legend=alt.Legend(orient="top", title=None)),
-            tooltip=["Name", "Label"],
+left, right = st.columns([1.65, 1], gap="large")
+with left:
+    st.markdown('<div class="eyebrow">Professional profile</div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="hero-name">{p["name"]}</div>'
+                f'<div class="hero-title">{p["headline"]}</div>'
+                f'<div class="hero-meta">{p["location"]} · {p["residency"]}</div>',
+                unsafe_allow_html=True)
+    st.write("")
+    st.write(cv.SUMMARY[0] + " " + cv.SUMMARY[2])
+    b1, b2, b3 = st.columns(3)
+    with b1:
+        download_button("Download CV", "Bimal_Subedi_CV_EN.pdf", "dl_en_hero", primary=True)
+    b2.link_button("LinkedIn", p["linkedin"], icon=":material/work:", width="stretch")
+    b3.link_button("Email me", f"mailto:{p['email']}", icon=":material/mail:", width="stretch")
+with right:
+    with st.container(border=True):
+        st.markdown("**At a glance**")
+        st.markdown(
+            f":material/work: **Now:** {current['role']}, {current['company']}  \n"
+            f":material/school: **Education:** Ph.D., Korea Aerospace University  \n"
+            f":material/location_on: **Based in:** {p['location']}  \n"
+            f":material/badge: **Status:** {p['residency']}  \n"
+            f":material/translate: **Languages:** {p['languages_short']}"
         )
-        .properties(height=260)
+        st.markdown(chips(["Liquid Cooling", "CDU", "Cold Plates", "Commissioning", "Heat Pipes", "HVAC"]),
+                    unsafe_allow_html=True)
+
+st.write("")
+stat_row(cv.HIGHLIGHTS)
+st.write("")
+
+# ---------------- Smart search ----------------
+query = st.text_input("Search my profile", placeholder="Try: CDU, vapor chamber, commissioning, Samsung, PUE …",
+                      icon=":material/search:", label_visibility="collapsed").strip()
+if query:
+    q = query.lower()
+    hits = []
+    for job in cv.EXPERIENCE:
+        for b in job["bullets"] + job["tags"]:
+            if q in b.lower():
+                hits.append((f"{job['role']} · {job['company']}", b))
+    for area, skills in cv.EXPERTISE.items():
+        for s in skills:
+            if q in s.lower() or q in area.lower():
+                hits.append((f"Expertise · {area}", s))
+    for ed in cv.EDUCATION:
+        for b in [ed["degree"], ed["detail"]] + ed["bullets"]:
+            if b and q in b.lower():
+                hits.append((f"Education · {ed['school']}", b))
+    for pub in cv.PUBLICATIONS:
+        if q in (pub["title"] + pub["venue"]).lower():
+            hits.append((f"Publication · {pub['year']}", pub["title"]))
+    for r in cv.SOCIAL_ROLES:
+        for b in [r["title"], r.get("description", "")] + r.get("bullets", []):
+            if b and q in b.lower():
+                hits.append((f"Social responsibility · {r['org']}", b))
+    seen, unique = set(), []
+    for h in hits:
+        if h not in seen:
+            seen.add(h)
+            unique.append(h)
+    with st.container(border=True):
+        if unique:
+            st.markdown(f"**{len(unique)} match{'es' if len(unique) != 1 else ''} for “{query}”**")
+            for where, text in unique[:25]:
+                st.markdown(f"<div style='margin:0.35rem 0;'><span class='chip'>{where}</span><br>"
+                            f"{highlight(text, query)}</div>", unsafe_allow_html=True)
+        else:
+            st.markdown(f"No matches for “{query}”. Try a broader term such as *cooling* or *thermal*.")
+    st.write("")
+
+# ---------------- Tabs ----------------
+t_over, t_exp, t_skill, t_edu, t_pub, t_contact = st.tabs([
+    ":material/person: Overview", ":material/work_history: Experience", ":material/construction: Expertise",
+    ":material/school: Education", ":material/menu_book: Publications", ":material/mail: Contact",
+])
+
+with t_over:
+    c1, c2 = st.columns([1.4, 1], gap="large")
+    with c1:
+        st.subheader("Why work with me")
+        for title, text in cv.STRENGTHS:
+            st.markdown(f'<div class="card"><h4>{title}</h4><div class="muted" style="margin-top:0.3rem;">'
+                        f'{text}</div></div>', unsafe_allow_html=True)
+    with c2:
+        st.subheader("Career path")
+        for job in cv.EXPERIENCE:
+            st.markdown(f"**{job['company']}**  \n{job['role']}  \n"
+                        f"<span class='muted' style='font-size:0.88rem;'>{job['period']}</span>",
+                        unsafe_allow_html=True)
+        st.write("")
+        st.markdown("**Profile**")
+        st.write(cv.SUMMARY[1])
+
+with t_exp:
+    rows = [{"Name": j["company"], "Type": "Work", "Start": j["start"], "End": j["end"] or 2027.0,
+             "Detail": f"{j['role']} ({j['period']})"} for j in cv.EXPERIENCE]
+    rows += [{"Name": f"{e['school']} · {e['degree'].split(',')[0]}", "Type": "Education",
+              "Start": e["start"], "End": e["end"], "Detail": f"{e['degree']} ({e['period']})"}
+             for e in cv.EDUCATION]
+    df = pd.DataFrame(rows)
+    chart = (
+        alt.Chart(df).mark_bar(cornerRadius=5, height=16)
+        .encode(
+            x=alt.X("Start:Q", title=None, scale=alt.Scale(domain=[2009, 2027]),
+                    axis=alt.Axis(format="d", tickMinStep=1, grid=True)),
+            x2="End:Q",
+            y=alt.Y("Name:N", sort=list(df.sort_values("Start", ascending=False)["Name"]), title=None,
+                    axis=alt.Axis(labelLimit=320)),
+            color=alt.Color("Type:N", scale=alt.Scale(domain=["Work", "Education"], range=["#14284B", "#8FB3F5"]),
+                            legend=alt.Legend(orient="top", title=None)),
+            tooltip=["Name", "Detail"],
+        ).properties(height=250)
     )
-    st.subheader("Timeline")
     st.altair_chart(chart, width="stretch")
 
-    st.subheader("Roles")
-    for job in cv.EXPERIENCE:
-        bullets = "".join(f"<li>{b}</li>" for b in job["bullets"])
-        st.markdown(
-            f"""
-            <div class="card">
-              <span class="period">{job['period']} · {job['location']}</span>
-              <h4>{job['company']}</h4>
-              <div class="role">{job['role']}</div>
-              <div style="margin:0.4rem 0;">{chips(job['tags'])}</div>
-              <ul style="margin-bottom:0;">{bullets}</ul>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
+    all_tags = sorted({t for j in cv.EXPERIENCE for t in j["tags"]})
+    sel = st.pills("Filter roles by area", all_tags, selection_mode="multi")
+    for i, job in enumerate(cv.EXPERIENCE):
+        if sel and not set(sel) & set(job["tags"]):
+            continue
+        with st.expander(f"**{job['role']}** · {job['company']}  ·  {job['period']}", expanded=(i == 0)):
+            st.markdown(chips(job["tags"]), unsafe_allow_html=True)
+            st.markdown("\n".join(f"- {b}" for b in job["bullets"]))
 
-# ---------------- Expertise ----------------
-with tab_skills:
-    areas = list(cv.EXPERTISE.keys())
-    pick = st.multiselect("Filter by area", areas, default=areas)
+with t_skill:
     c1, c2 = st.columns(2, gap="large")
-    for i, area in enumerate(pick):
+    for i, (area, skills) in enumerate(cv.EXPERTISE.items()):
         with (c1 if i % 2 == 0 else c2):
-            st.markdown(f"<div class='card'><h4>{area}</h4>{chips(cv.EXPERTISE[area])}</div>",
+            st.markdown(f'<div class="card"><h4>{area}</h4><div style="margin-top:0.5rem;">{chips(skills)}</div></div>',
                         unsafe_allow_html=True)
-    st.subheader("Tools")
-    st.markdown(chips(cv.TOOLS, dark=True), unsafe_allow_html=True)
-    st.subheader("Languages")
-    lc = st.columns(len(cv.LANGUAGES))
-    for col, (lang, lvl) in zip(lc, cv.LANGUAGES):
-        col.markdown(f'<div class="stat"><div class="num" style="font-size:1.2rem">{lang}</div>'
-                     f'<div class="lbl">{lvl}</div></div>', unsafe_allow_html=True)
+    st.markdown("**Tools**")
+    st.markdown(chips(cv.TOOLS, "dark"), unsafe_allow_html=True)
+    st.write("")
+    st.markdown("**Languages**")
+    stat_row([(lang, lvl) for lang, lvl in cv.LANGUAGES])
 
-# ---------------- Education ----------------
-with tab_edu:
+with t_edu:
     for ed in cv.EDUCATION:
         bullets = "".join(f"<li>{b}</li>" for b in ed["bullets"])
         detail = f"<div class='muted'>{ed['detail']}</div>" if ed["detail"] else ""
-        st.markdown(
-            f"""
-            <div class="card">
-              <span class="period">{ed['period']}</span>
-              <h4>{ed['degree']}</h4>
-              <div class="role">{ed['school']}, South Korea</div>
-              {detail}
-              {'<ul style="margin-bottom:0;">' + bullets + '</ul>' if bullets else ''}
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
+        st.markdown(f"""<div class="card"><span class="date">{ed['period']}</span><h4>{ed['degree']}</h4>
+            <div class="sub">{ed['school']}, South Korea</div>{detail}
+            {'<ul>' + bullets + '</ul>' if bullets else ''}</div>""", unsafe_allow_html=True)
 
-# ---------------- Publications ----------------
-with tab_pubs:
-    st.subheader("Journal papers")
+with t_pub:
+    st.subheader("Peer-reviewed journal papers")
     for pub in cv.PUBLICATIONS:
-        st.markdown(
-            f"""<div class="pub"><span class="chip dark">{pub['index']}</span>
-            <span class="ttl">{pub['title']}</span><br>
-            <span class="muted">{pub['authors']} ({pub['year']}). <i>{pub['venue']}</i>.</span></div>""",
-            unsafe_allow_html=True,
-        )
+        with st.container(border=True):
+            st.markdown(f"<span class='chip dark'>{pub['index']}</span> <span class='chip'>{pub['year']}</span>"
+                        f"<div class='pub-title' style='margin-top:0.35rem;'>{pub['title']}</div>"
+                        f"<div class='muted' style='font-size:0.9rem;'>{pub['authors']} · <i>{pub['venue']}</i></div>",
+                        unsafe_allow_html=True)
+            a, b, _ = st.columns([1, 1, 3])
+            if pub.get("doi"):
+                a.link_button("Read paper", f"https://doi.org/{pub['doi']}", icon=":material/open_in_new:",
+                              width="stretch")
+            with b.popover("Cite", icon=":material/format_quote:", width="stretch"):
+                st.code(f"{pub['authors']} ({pub['year']}). {pub['title']}. {pub['venue']}."
+                        + (f" https://doi.org/{pub['doi']}" if pub.get("doi") else ""), language=None, wrap_lines=True)
     st.subheader("Patents")
     for pat in cv.PATENTS:
-        st.markdown(f"**{pat['title']}** — {pat['number']}  \n<span class='muted'>{pat['authors']}</span>",
-                    unsafe_allow_html=True)
+        with st.container(border=True):
+            st.markdown(f"<div class='pub-title'>{pat['title']}</div>"
+                        f"<div class='muted' style='font-size:0.9rem;'>{pat['authors']} · {pat['number']}</div>",
+                        unsafe_allow_html=True)
+            a, _ = st.columns([1, 4])
+            a.link_button("View patent", pat["link"], icon=":material/open_in_new:", width="stretch")
 
-# ---------------- Contact ----------------
-with tab_contact:
-    st.subheader("Get in touch")
-    st.write("Open to opportunities in AI/data-center liquid cooling, commissioning, and thermal engineering.")
-    a, b, c = st.columns(3)
-    a.link_button("✉️ Email", f"mailto:{p['email']}", width="stretch")
-    b.link_button("💼 LinkedIn", p["linkedin"], width="stretch")
-    c.link_button("🐙 GitHub", p["github"], width="stretch")
-    st.write("")
-    d1, d2 = st.columns(2)
-    with d1:
-        download_button("📄 Download English CV (PDF)", "Bimal_Subedi_CV_EN.pdf", "dl_en_main")
-    with d2:
-        download_button("📄 한국어 이력서 다운로드 (PDF)", "Bimal_Subedi_CV_KR.pdf", "dl_kr_main")
+with t_contact:
+    c1, c2 = st.columns([1.2, 1], gap="large")
+    with c1:
+        st.subheader("Let's talk")
+        st.write("I'm happy to connect about AI and data-center liquid cooling, commissioning, and thermal "
+                 "engineering roles or collaborations.")
+        st.markdown("**Email** (click the icon to copy)")
+        st.code(p["email"], language=None)
+        a, b = st.columns(2)
+        a.link_button("Send email", f"mailto:{p['email']}", icon=":material/mail:", width="stretch", type="primary")
+        b.link_button("Message on LinkedIn", p["linkedin"], icon=":material/work:", width="stretch")
+    with c2:
+        st.subheader("Download CV")
+        download_button("English CV (PDF)", "Bimal_Subedi_CV_EN.pdf", "dl_en_main", primary=True)
+        download_button("한국어 이력서 (PDF)", "Bimal_Subedi_CV_KR.pdf", "dl_kr_main")
 
-st.divider()
-st.caption(f"© 2026 {p['name']} · Built with Streamlit")
+footer()
