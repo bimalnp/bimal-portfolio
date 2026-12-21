@@ -214,3 +214,44 @@ LANGUAGES = [
     ("Nepali", "Native"),
     ("Hindi", "Professional"),
 ]
+
+# ---------------------------------------------------------------------------
+# Social responsibility profile.
+# Add entries to SOCIAL_ROLES (copy the template); the page updates automatically.
+# category: "Community", "Volunteering", "Mentoring & Education", "Knowledge Sharing", "Leadership"
+# ---------------------------------------------------------------------------
+SOCIAL_INTRO = (
+    "Engineering is how I earn a living; giving back is how I try to make it count. Having moved "
+    "from Nepal to Korea in 2009 to study, I know how much a community, a mentor, or freely shared "
+    "knowledge can change someone's path. These are the ways I try to pay that forward."
+)
+
+SOCIAL_ROLES = [
+    {
+        "title": "Open Technical Handbook: Single-Phase Liquid Cooling for Data Centers",
+        "org": "Open source · GitHub",
+        "period": "2026",
+        "category": "Knowledge Sharing",
+        "description": "Wrote and published a free technical handbook on single-phase liquid cooling for "
+                       "data centers, so engineers and students can learn the fundamentals without paywalls.",
+        "link": "https://github.com/bimalnp/single-phase-cooling-handbook",
+    },
+    # ---- Template: copy, fill in, and remove the leading '#' ----
+    # {
+    #     "title": "Volunteer / role title",
+    #     "org": "Organization name",
+    #     "period": "2020 – Present",
+    #     "category": "Community",
+    #     "description": "What you did and who it helped.",
+    #     "link": "",
+    # },
+]
+
+# Causes shown as tags on the page.
+CAUSES = []
+
+SOCIAL_LINKS = [
+    ("LinkedIn", "💼", "https://www.linkedin.com/in/npbimal"),
+    ("GitHub", "🐙", "https://github.com/bimalnp"),
+    ("Email", "✉️", "mailto:bimal@naver.com"),
+]

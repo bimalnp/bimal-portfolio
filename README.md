@@ -1,6 +1,9 @@
-# Bimal Subedi — Interactive CV
+# Bimal Subedi — Personal Site
 
-A Streamlit portfolio site for Bimal Subedi, Commissioning & Thermal Engineer (AI / data-center liquid cooling).
+One Streamlit link, three pages:
+- **Home** — visitors choose a profile
+- **Professional** — experience, expertise, education, publications, CV downloads (EN/KR)
+- **Social Responsibility** — community work, volunteering, mentoring, knowledge sharing
 
 ## Run locally
 ```bash
@@ -9,7 +12,9 @@ streamlit run streamlit_app.py
 ```
 
 ## Update content
-All text lives in `cv_data.py`. CV PDFs offered for download are in `assets/`.
+All text lives in `cv_data.py`. To add a social-responsibility entry, copy the template in
+`SOCIAL_ROLES`. CV PDFs are in `assets/`.
 
 ## Deploy
-Deploy on [Streamlit Community Cloud](https://share.streamlit.io): New app → this repo → branch `main` → main file `streamlit_app.py`.
+[share.streamlit.io](https://share.streamlit.io) → Create app → repo `bimalnp/bimal-portfolio`,
+branch `main`, main file `streamlit_app.py`.
