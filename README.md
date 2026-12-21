@@ -1,5 +1,7 @@
 # Bimal Subedi — Personal Site
 
+Live: https://bimal-subedi.streamlit.app
+
 One Streamlit link, three pages:
 - **Home** — visitors choose a profile
 - **Professional** — experience, expertise, education, publications, CV downloads (EN/KR)
